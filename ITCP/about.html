@@ -1,0 +1,90 @@
+<head>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 40px;
+            background-color: white;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        .image-container img {
+            max-width: 400px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .content {
+            max-width: 700px;
+            padding-left: 40px;
+        }
+
+        .content h1, .content h2 {
+            color: #002B5B;
+            margin-bottom: 15px;
+        }
+
+        .content p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            color: #333;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .image-container img {
+                max-width: 100%;
+                margin-bottom: 20px;
+            }
+
+            .content {
+                padding-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="image-container">
+        <img src="train.avif" alt="ITCP Training">
+    </div>
+    <div class="content">
+        <h1>About Us</h1>
+        <p>Welcome to <strong>ITCP🎓</strong>, your trusted platform for IT certifications. We are dedicated to helping professionals and aspiring tech enthusiasts gain the skills and credentials they need to thrive in the ever-evolving tech industry.</p>
+
+        <h2>Our Mission</h2>
+        <p>At <strong>ITCP🎓</strong>, we bridge the gap between learning and career advancement by offering industry-recognized certification courses, expert guidance, and a structured learning path. Whether you’re looking to <strong>upskill, transition into IT, or accelerate your career growth</strong>, we provide the resources to help you achieve your goals.</p>
+
+        <h2>Our Vision</h2>
+        <p>We believe in making quality education accessible to all. Our vision is to empower individuals with <strong>in-demand technical knowledge and globally recognized certifications</strong>, ensuring they stay ahead in the digital age. By fostering a strong learning community, we strive to create opportunities for aspiring IT professionals worldwide.</p>
+
+        <p>Join us at <strong>ITCP🎓</strong> and take the next step toward a <strong>successful career in technology</strong>!</p>
+    </div>
+</div>
+
+</body>

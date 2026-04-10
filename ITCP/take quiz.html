@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registration Success</title>
+  <style>
+    body {
+         background: url("blue.avif")  no-repeat center center fixed;
+       background-size: cover;
+      background-color: #f4f7fc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 150vh;
+      font-family: Arial, sans-serif;
+    }
+    .success-container {
+      background-color: #ffffff;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.1);
+      width: 450px;
+      text-align: center;
+    }
+    h2 {
+      color: #0056b3;
+      margin-bottom: 30px;
+    }
+    .info-row {
+      margin-bottom: 15px;
+      font-size: 16px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 8px;
+      text-align: left;
+    }
+    .info-label {
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    .info-value {
+      color: #333;
+    }
+
+    .quiz-section {
+      margin-top: 30px;
+    }
+
+    .quiz-section a {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 20px;
+      background-color: #0056b3;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+
+    .quiz-section a:hover {
+      background-color: #003d80;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="success-container">
+  <h2>Registration Successful!</h2>
+
+  <div class="info-row">
+    <div class="info-label">Your Name</div>
+    <div class="info-value" id="nameField"></div>
+  </div>
+
+  <div class="info-row">
+    <div class="info-label">Your Age</div>
+    <div class="info-value" id="ageField"></div>
+  </div>
+
+  <div class="info-row">
+    <div class="info-label">Phone Number</div>
+    <div class="info-value" id="phoneField"></div>
+  </div>
+
+  <div class="info-row">
+    <div class="info-label">Email</div>
+    <div class="info-value" id="emailField"></div>
+  </div>
+
+  <div class="info-row">
+    <div class="info-label">Area of Interest</div>
+    <div class="info-value" id="interestField"></div>
+  </div>
+
+  <div class="info-row">
+    <div class="info-label">Mode of Study</div>
+    <div class="info-value" id="modeField"></div>
+  </div>
+
+  <div class="info-row">
+    <div class="info-label">Location/State</div>
+    <div class="info-value" id="locationField"></div>
+  </div>
+
+  <div class="info-row">
+    <div class="info-label">Highest Qualification</div>
+    <div class="info-value" id="qualificationField"></div>
+  </div>
+
+  <div class="quiz-section">
+    <h3>VIEW COURCES</h3>
+    <a href="mul.html">Let's go...</a>
+  </div>
+
+</div>
+
+<script>
+
+  document.getElementById("nameField").innerText = localStorage.getItem("username");
+  document.getElementById("ageField").innerText = localStorage.getItem("age");
+  document.getElementById("phoneField").innerText = localStorage.getItem("phone");
+  document.getElementById("emailField").innerText = localStorage.getItem("email");
+  document.getElementById("interestField").innerText = localStorage.getItem("interest");
+  document.getElementById("modeField").innerText = localStorage.getItem("mode");
+  document.getElementById("locationField").innerText = localStorage.getItem("location");
+  document.getElementById("qualificationField").innerText = localStorage.getItem("qualification");
+  
+</script>
+
+</body>
+</html>

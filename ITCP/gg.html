@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>IT Quiz</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background: url("mark.webp") no-repeat center center fixed;
+    background-size: cover;
+}
+
+
+body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    z-index:-1;
+}
+
+.quiz-container{
+    width:700px;
+    margin:80px auto;
+    text-align:center;
+    color:white;
+}
+
+.question-box{
+    border:2px solid #94db10;
+    padding:30px;
+    border-radius:20px;
+    font-size:22px;
+    margin-bottom:40px;
+    background:rgba(4, 12, 79, 0.4);
+}
+
+.options{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.option{
+    border:2px solid #94db10;
+    padding:15px;
+    border-radius:40px;
+    cursor:pointer;
+    transition:0.3s;
+    background:rgba(4, 12, 79, 0.4);
+}
+
+.option:hover{
+    background:#00bfff;
+    color:black;
+}
+
+.selected{
+    background:#33d108;
+    color:black;
+}
+
+.nav-buttons{
+    margin-top:40px;
+    display:flex;
+    justify-content:space-between;
+}
+
+button{
+    padding:10px 25px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.prev-btn{
+    background:#888888bb;
+    color:white;
+}
+
+.next-btn{
+    background:#cfde06;
+    color:black;
+}
+
+.submit-btn{
+    background:#00ff88;
+    color:black;
+}
+
+.hidden{
+    display:none;
+}
+
+.result-section{
+    margin-top:40px;
+    display:none;
+}
+
+.result-section h2{
+    margin-bottom:20px;
+}
+
+.view-btn{
+    display:inline-block;
+    padding:12px 30px;
+    background:white;
+    color:black;
+    border-radius:25px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.view-btn:hover{
+    background:#94db10;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+
+<div class="question-box" id="questionBox"></div>
+
+<div class="options" id="optionsBox"></div>
+
+<div class="nav-buttons">
+    <button class="prev-btn" onclick="prevQuestion()">⬅ Previous</button>
+    <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next ➡</button>
+    <button class="submit-btn hidden" id="submitBtn" onclick="submitQuiz()">Submit</button>
+</div>
+
+
+<div class="result-section" id="resultSection">
+    <h2 id="resultText"></h2>
+    <h4>THANK YOU!! NOW CLICK THE BELOW BUTTON TO VIEW THE CERTIFICATION COURSES</h4>
+    <a href="https://www.coursera.org/google-career-certificates" class="view-btn">
+        View Entities
+    </a>
+    
+</div>
+
+</div>
+
+<script>
+
+const questions = [
+["What is Google Cloud Platform (GCP)?",["Cloud computing platform","Operating system","Database","Programming language"],0],
+["Which GCP service is used for virtual machines?",["App Engine","Compute Engine","BigQuery","Cloud Storage"],1],
+["Cloud Storage in GCP is used for?",["VM hosting","Object storage","Networking","Monitoring"],1],
+["What is BigQuery used for?",["Data warehousing","Compute","Storage","Networking"],0],
+["Which service is serverless compute?",["Compute Engine","Cloud Functions","Cloud SQL","VPC"],1],
+["What is IAM in GCP?",["Identity and Access Management","Internet Access Module","Internal Admin Mode","Instance Access Manager"],0],
+["Which service is used for container orchestration?",["GKE","Cloud Functions","App Engine","Bigtable"],0],
+["What is VPC in GCP?",["Virtual Private Cloud","Virtual Public Cloud","Verified Private Cloud","Virtual Protected Cloud"],0],
+["Which service is used for CI/CD?",["Cloud Build","Cloud Storage","BigQuery","Cloud DNS"],0],
+["What is Cloud Pub/Sub used for?",["Messaging service","Storage","Compute","Monitoring"],0],
+["Which service is used for relational databases?",["Bigtable","Firestore","Cloud SQL","Dataproc"],2],
+["What is App Engine?",["Serverless app hosting","Storage service","Networking tool","Database"],0],
+["Which service is used for monitoring?",["Cloud Monitoring","Cloud Storage","BigQuery","Compute Engine"],0],
+["What is Cloud Spanner?",["NoSQL DB","Relational DB","File system","OS"],1],
+["Which tool is used for infrastructure as code?",["Deployment Manager","Cloud Build","Pub/Sub","Stackdriver"],0]
+];
+
+let currentQuestion = 0;
+let answers = new Array(questions.length).fill(null);
+
+function loadQuestion(){
+
+    let q = questions[currentQuestion];
+    document.getElementById("questionBox").innerText =
+        (currentQuestion+1)+". "+q[0];
+
+    let optionsHTML="";
+    q[1].forEach((opt,index)=>{
+        let selectedClass = answers[currentQuestion]===index ? "selected":"";
+        optionsHTML+=`
+        <div class="option ${selectedClass}" 
+        onclick="selectOption(${index})">
+        ${opt}
+        </div>`;
+    });
+
+    document.getElementById("optionsBox").innerHTML=optionsHTML;
+
+    document.querySelector(".prev-btn").style.visibility =
+        currentQuestion===0?"hidden":"visible";
+
+    if(currentQuestion===questions.length-1){
+        document.getElementById("nextBtn").classList.add("hidden");
+        document.getElementById("submitBtn").classList.remove("hidden");
+    }else{
+        document.getElementById("nextBtn").classList.remove("hidden");
+        document.getElementById("submitBtn").classList.add("hidden");
+    }
+}
+
+function selectOption(index){
+    answers[currentQuestion]=index;
+    loadQuestion();
+}
+
+function nextQuestion(){
+    if(currentQuestion<questions.length-1){
+        currentQuestion++;
+        loadQuestion();
+    }
+}
+
+function prevQuestion(){
+    if(currentQuestion>0){
+        currentQuestion--;
+        loadQuestion();
+    }
+}
+
+function submitQuiz(){
+
+    if(answers.includes(null)){
+        alert("Please answer all questions before submitting.");
+        return;
+    }
+
+    let score=0;
+    answers.forEach((ans,i)=>{
+        if(ans===questions[i][2]){
+            score++;
+        }
+    });
+
+    document.querySelector(".nav-buttons").style.display="none";
+    document.getElementById("resultSection").style.display="block";
+    document.getElementById("resultText").innerText =
+        "Your Score: " + score + " / " + questions.length;
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,146 @@
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f8f9fa;
+    color: #333;
+    
+}
+
+
+header {
+    background-color: #002B5B;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 40px;
+    align-items: center;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+}
+
+/* Hero Section */
+.hero {
+    
+    position: relative;
+    text-align: center;
+    padding: 60px 20px;
+   
+
+}
+
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 22px;
+    background: linear-gradient(120deg, #ff6ec4, #7873f5, #4facfe);
+    z-index: -1;
+    filter: blur(12px);
+    opacity: 0.6;
+}
+}
+
+.hero h1 {
+    font-size: 2.5em;
+}
+
+.hero p {
+    font-size: 1.2em;
+    max-width: 800px;
+    margin: auto;
+}
+
+.hero-img {
+    width: 80%;
+    max-width: 600px;
+    margin-top: 20px;
+}
+
+/* Certification Worth Section */
+.certification-worth, .career-paths, .cta {
+    text-align: center;
+    padding: 20px 220px;
+    
+}
+
+/* Horizontal List */
+.horizontal-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+}
+
+.horizontal-list li {
+    margin: 10px 15px;
+    background: #002B5B;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+
+.cta .btn {
+    display: inline-block;
+    background: #ff6600;
+    color: white;
+    padding: 15px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    
+}
+
+.cta .btn:hover {
+    background: #cc5500;
+}
+
+
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 1.5s ease-out;
+}
+.cc{
+    background-image:url(coff.jpg);
+    background-size: cover;
+    background-position: center;
+ }
+ .hero-img {
+    transition: transform 0.3s ease-in-out;
+}
+
+.hero-img:hover {
+    transform: scale(1.1); /* Slight zoom in */
+}
+
+//*.aa{
+    background-image:url(bgm\ blue.webp);
+    background-size: cover;
+    background-position: center;
+ }
+*/
+
+ 

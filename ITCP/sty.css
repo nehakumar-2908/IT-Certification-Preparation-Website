@@ -1,0 +1,13 @@
+body{
+    background-color:Beige (#F5F5DC);
+    color:Dark Brown (#654321);
+}
+h1{
+    font-family: cursive;
+}
+img{
+    border: 10px;
+    border-color:black
+    border-width: 10px;
+    border-style:solid;
+}

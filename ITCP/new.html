@@ -1,0 +1,123 @@
+<html>
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Certification Prep | ITCP🎓</title>
+  <link rel="icon" href="html/books.png">
+  <link rel="stylesheet" href="news.css">
+  <style>
+    .tooltip {
+      position: absolute;
+      background-color: black;
+      color: white;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 14px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .hero-img {
+      transition: transform 0.3s ease;
+    }
+
+    .zoomed {
+      transform: scale(1.1);
+    }
+  </style>
+ </head>
+ <body>
+  <header>
+    <h2>ITCP 🎓</h2>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="verification.html">Register</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="cc">
+    <section class="hero aa">
+      <h1 class="fade-in">IT CERTIFICATION PREPARATION 👨🏻‍🏫</h1>
+      <p class="fade-in">
+        An IT certification is a qualification that shows your competency in a specific field of IT. You typically need to pass an exam that tests your capabilities to earn a certification.
+It helps validate your skills to employers and increases your chances of getting better job opportunities.
+Certifications also keep you updated with the latest technologies and industry standards, making you more competitive in the job market.
+      </p>
+      
+      <div class="tooltip" id="tooltip">The best preparation for tomorrow is doing your best today.</div>
+    </section>
+  
+    <center>
+        <section class="certification-worth">
+            <h2>Are IT Certifications Worth It?</h2>
+            <p>One of the primary benefits of earning an IT certification is the potential for career growth and increased earning potential. Studies have shown that certified IT professionals tend to earn significantly higher salaries compared to their non-certified peers. According to industry reports, individuals with IT certifications earn, on average, $8,000 USD (₹6,54,000) more per year, making it a worthwhile investment for those looking to boost their income.</p>
+            <p>Moreover, with the IT industry continuously evolving, certifications ensure that professionals stay up-to-date with the latest technologies, tools, and best practices. This not only improves job performance but also opens doors to new opportunities in high-demand fields such as cybersecurity, cloud computing, data analytics, and software development.</p>
+        </section>
+        <section class="career-paths">
+            <h2>IT Professional Salaries & Career Paths</h2>
+            <p>The average base salary in India for an IT role is ₹22,552 per month, according to Glassdoor. That number goes up with experience—the average base salary for a senior IT specialist is ₹12L.</p>
+            <p>Entry-level IT job roles include:</p>
+            <ul class="horizontal-list">
+                <li>Help Desk Specialist</li>
+                <li>Help Desk Analyst</li>
+                <li>Service Desk Analyst</li>
+                <li>Technical Support Specialist</li>
+                <li>IT Associate</li>
+                <li>IT Technician</li>
+                <li>IT Assistant</li>
+            </ul>
+        </section>
+    </center>
+ </div>
+
+ <section class="cta">
+    <h2>The Best Way to Prepare for In-Demand Tech Certifications:</h2>
+    <a href="verification.html" class="btn">CLICK HERE TO REGISTER</a>
+ </section>
+ <hr>
+
+ <center>
+    <p>© 2024 ITCP | All Rights Reserved</p>
+ </center>
+ </body> 
+  <script>
+    const img = document.getElementById('certImage');
+    const tooltip = document.getElementById('tooltip');
+
+    img.addEventListener('mouseover', (e) => {
+      img.classList.add('zoomed');
+      tooltip.style.opacity = '1';
+    });
+
+    img.addEventListener('mousemove', (e) => {
+      tooltip.style.left = (e.pageX + 15) + 'px';
+      tooltip.style.top = (e.pageY - 30) + 'px';
+    });
+
+    img.addEventListener('mouseout', () => {
+      img.classList.remove('zoomed');
+      tooltip.style.opacity = '0';
+    });
+      //left click
+    img.addEventListener('click', () => {
+  tooltip.innerHTML = `🎓 <strong>left:</strong> <br>
+  IT certifications validate your skills and help you stand out in competitive tech fields. They can open doors to roles in cybersecurity, cloud, networking, and more.`;
+  tooltip.style.opacity = '1';
+});
+
+// Right-click event
+img.addEventListener('contextmenu', (e) => {
+  e.preventDefault(); 
+  tooltip.innerHTML = `📜 <strong>Right Click:</strong> <br>
+  A certificate of recognition is a formal acknowledgment of someone’s achievements. It’s a meaningful way to show appreciation and encourage continued excellence.`;
+  tooltip.style.opacity = '1';
+});
+
+  </script>
+ </body>
+</html>
